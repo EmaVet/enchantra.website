@@ -284,6 +284,11 @@ body::after {
 .tm-android[hidden] { display: none; }
 .tm-android span { width: 6px; height: 6px; border-radius: 50%; background: #e8c98a; box-shadow: 0 0 8px rgba(232,201,138,0.7); flex: none; }
 #tmStore:focus-visible { outline: 2px solid #c6cae2; outline-offset: 3px; }
+/* The Android waitlist button is not .btn-gold on purpose: /assets/js/prices.js turns every gold Substack button into the App Store button. */
+.tm-wait { transition: background 200ms ease, transform 160ms ease, box-shadow 200ms ease; }
+.tm-wait:hover { background: #f0dcac !important; transform: translateY(-1px); box-shadow: 0 6px 22px rgba(232,201,138,0.32); }
+.tm-wait:active { transform: translateY(0); }
+.tm-wait:focus-visible { outline: 2px solid #c6cae2; outline-offset: 3px; }
 </style>
 <script src="/assets/js/meta-pixel.js" async></script>
 </head>
@@ -355,7 +360,7 @@ body::after {
 
         <div class="tm-row" style="margin-top: clamp(26px,4vw,34px);">
           <div class="tm-get">
-            <a href="https://cardswekeep.substack.com/subscribe" class="btn-gold" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 30px; border-radius: 999px; background: #e8c98a; color: #241c33; font-size: 15px; font-weight: 600; letter-spacing: 0.2px; text-decoration: none; box-shadow: 0 6px 20px rgba(232,201,138,0.25);">
+            <a href="https://cardswekeep.substack.com/subscribe" class="tm-wait" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 30px; border-radius: 999px; background: #e8c98a; color: #241c33; font-size: 15px; font-weight: 600; letter-spacing: 0.2px; text-decoration: none; box-shadow: 0 6px 20px rgba(232,201,138,0.25);">
               <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="flex: none;"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z" fill="#241c33"></path><circle cx="19" cy="5" r="1.6" fill="#241c33"></circle></svg>
               Join the Android waitlist
               <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
