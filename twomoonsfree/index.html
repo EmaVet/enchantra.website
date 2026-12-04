@@ -363,7 +363,7 @@ body::after {
               <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </a>
             <p class="tm-code">or use code <span>TWOMOONS</span> in the App Store</p>
-            <div class="tm-android" hidden><span></span>Coming soon to Android</div>
+            <div class="tm-android"><span></span>Coming soon to Android</div>
           </div>
         </div>
       </div>
@@ -468,7 +468,7 @@ body::after {
 </script>
 <script>
   /* /twomoonsfree: the button follows the visitor. iPhone (if Apple's page did not open by itself): the offer code page.
-     New Zealand: the New Zealand store. Android before release: the "Coming soon to Android" line. */
+     New Zealand: the New Zealand store. The "Coming soon to Android" line shows for everyone until the Android app is live. */
   (function () {
     var a = document.getElementById('tmStore'); if (!a || !window.TWOMOONS) return;
     if (TWOMOONS.device === 'iphone') a.href = TWOMOONS.redeem;
@@ -478,7 +478,6 @@ body::after {
         if (/^Pacific\/(Auckland|Chatham)$/.test(tz) || /-NZ$/i.test(navigator.language || '')) a.href = a.href.replace('apps.apple.com/au/', 'apps.apple.com/nz/');
       } catch (e) {}
     }
-    if (TWOMOONS.device === 'android') { var n = document.querySelector('.tm-android'); if (n) n.hidden = false; }
   })();
 </script>
 <script src="/assets/js/prices.js" defer></script>
