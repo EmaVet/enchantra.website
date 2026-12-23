@@ -194,12 +194,13 @@ footer { padding:28px 0 calc(32px + env(safe-area-inset-bottom)); }
 </style>
 <script src="/assets/js/meta-pixel.js" async></script>
 <style id="practice-two-column">
-/* Practice section: heading left, words and cards right on wide screens (M, 23 Dec) */
+/* Practice section: all the words on the left, cards on the right on wide screens (M, 24 Dec) */
 @media (min-width:1024px){
   section.alt:not(.closing):has(h2.offer) .wrap{display:grid;grid-template-columns:5fr 7fr;column-gap:48px;align-items:start;grid-template-rows:auto auto 1fr}
-  section.alt:not(.closing):has(h2.offer) .wrap>h2{grid-column:1;grid-row:1/4}
-  section.alt:not(.closing):has(h2.offer) .wrap>:not(h2){grid-column:2}
-  section.alt:not(.closing):has(h2.offer) .wrap>p.narrow{margin-top:0}
+  section.alt:not(.closing):has(h2.offer) .wrap>h2{grid-column:1;grid-row:1}
+  section.alt:not(.closing):has(h2.offer) .wrap>p.narrow{grid-column:1;grid-row:2}
+  section.alt:not(.closing):has(h2.offer) .wrap>p.small{grid-column:1;grid-row:3}
+  section.alt:not(.closing):has(h2.offer) .wrap>.cols{grid-column:2;grid-row:1 / 4;margin:0}
 }
 </style>
 </head>
