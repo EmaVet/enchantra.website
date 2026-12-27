@@ -74,11 +74,12 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .story { text-align:center; }
 .story h2 { max-width:640px; margin:0 auto; text-wrap:balance; }
 .story .intro { margin:14px auto 0; max-width:560px; color:#c6cae2; }
-.views { display:grid; gap:32px; margin-top:32px; }
+.views { display:grid; gap:36px; margin-top:20px; }
+@keyframes threadpulse { 0%,100% { opacity:.45; } 50% { opacity:1; } }
 .story h3 { margin:8px 0 0; font-weight:400; font-size:23px; line-height:1.3; }
 .story .views p:last-child { margin:10px auto 0; max-width:340px; font-size:15.5px; line-height:1.6; color:#9aa0c2; }
 .eyebrow { margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9a8fc0; }
-.story .views .eyebrow { margin:0; }
+.story .views .eyebrow { margin:12px 0 0; }
 .eyebrow.gold { color:#e8c98a; }
 .final { text-align:center; }
 .final .btn-gold { margin-top:0; }
@@ -160,6 +161,8 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
   m.style.setProperty('--lit-at', left ? '38%' : '62%');
   var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
   m.setAttribute('aria-label', names[Math.round(age * 8) % 8]);
+  /* the story section's moon sits lower on the page: mirror it when the real one is lit on the left */
+  if (left) document.addEventListener('DOMContentLoaded', function () { document.querySelector('.turn').style.transform = 'scaleX(-1)'; });
 })();
 </script>
 
@@ -201,11 +204,34 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
     <p class="intro">A single reading offers insight. Months of readings reveal something more.</p>
     <div class="views">
       <div>
+        <div class="turn" aria-hidden="true" style="position: relative; display: flex; align-items: center; justify-content: center; height: 220px;">
+            <div style="position: absolute; top: 8%; left: 14%; width: 3px; height: 3px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 5s ease-in-out infinite;"></div>
+            <div style="position: absolute; top: 18%; left: 84%; width: 2px; height: 2px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 6.5s ease-in-out infinite 1s;"></div>
+            <div style="position: absolute; top: 78%; left: 12%; width: 2px; height: 2px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 7s ease-in-out infinite 2s;"></div>
+            <div style="position: absolute; top: 12%; left: 72%; width: 3px; height: 3px; border-radius: 50%; background: #e8c98a; box-shadow: 0 0 6px rgba(232,201,138,0.7); animation: twinkle 4.5s ease-in-out infinite 0.3s;"></div>
+            <div style="position: absolute; top: 82%; left: 80%; animation: twinkle 5.2s ease-in-out infinite 0.7s;"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z" fill="#e8c98a" opacity="0.85"></path><circle cx="19" cy="5" r="1.6" fill="#e8c98a" opacity="0.85"></circle></svg></div>
+            <div style="position: absolute; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,201,138,0.13), rgba(198,202,226,0.06) 55%, transparent 72%); animation: glowpulse 4800ms ease-in-out infinite;"></div>
+            <div style="width: 156px; height: 156px; border-radius: 50%; background: radial-gradient(circle at 63% 41%, #342d5c 0%, #251f40 52%, #191529 100%); border: 1px solid #241f40; box-shadow: inset -26px 0 44px -8px rgba(198,202,226,0.5), inset -13px 0 27px -9px rgba(232,201,138,0.22), 0 0 60px rgba(232,201,138,0.16); animation: breath 4800ms ease-in-out infinite;"></div>
+          </div>
         <p class="eyebrow gold">The rhythm</p>
         <h3 class="serif">One turn of the moon</h3>
         <p>Set an intention at the new moon, return to your cards whenever you need to, and Enchantra keeps the whole cycle together.</p>
       </div>
       <div>
+        <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; height: 220px;">
+            <svg viewBox="0 0 460 290" width="100%" style="max-width: 340px; overflow: visible;">
+              <path d="M150 82 L232 104 L322 128 M232 104 L300 214 M150 82 L120 150" fill="none" stroke="rgba(232,201,138,0.16)" stroke-width="1"></path>
+              <circle cx="150" cy="82" r="11" fill="rgba(232,201,138,0.14)"></circle>
+              <circle cx="322" cy="128" r="11" fill="rgba(232,201,138,0.14)"></circle>
+              <circle cx="300" cy="214" r="11" fill="rgba(232,201,138,0.14)"></circle>
+              <circle cx="150" cy="82" r="4.5" fill="#e8c98a" style="animation: threadpulse 4800ms ease-in-out infinite;"></circle>
+              <circle cx="322" cy="128" r="4.5" fill="#e8c98a" style="animation: threadpulse 4800ms ease-in-out infinite 1s;"></circle>
+              <circle cx="300" cy="214" r="4.5" fill="#e8c98a" style="animation: threadpulse 4800ms ease-in-out infinite 2s;"></circle>
+              <g>
+                <circle cx="92" cy="120" r="2.5" fill="#c6cae2"></circle><circle cx="120" cy="60" r="2" fill="#e8c98a"></circle><circle cx="186" cy="44" r="2.5" fill="#c6cae2"></circle><circle cx="250" cy="54" r="2" fill="#a4c2ab"></circle><circle cx="302" cy="72" r="2.5" fill="#9a8fc0"></circle><circle cx="356" cy="104" r="2" fill="#c6cae2"></circle><circle cx="392" cy="152" r="2.5" fill="#e8c98a"></circle><circle cx="366" cy="198" r="2" fill="#c6cae2"></circle><circle cx="244" cy="246" r="2.5" fill="#c6cae2"></circle><circle cx="112" cy="206" r="2.5" fill="#c6cae2"></circle><circle cx="210" cy="120" r="2.5" fill="#c6cae2"></circle><circle cx="270" cy="150" r="2" fill="#a4c2ab"></circle>
+              </g>
+            </svg>
+          </div>
         <p class="eyebrow">The long view</p>
         <h3 class="serif">Many cycles, woven together</h3>
         <p>You'll notice which cards keep returning and the themes that quietly weave through your life, connections that only become visible with time.</p>
