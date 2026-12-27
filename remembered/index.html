@@ -62,32 +62,50 @@ section p { margin-top:14px; line-height:1.62; }
 .btn-outline { flex:1 1 100%; }
 .under { font-size:14px; color:#9aa0c2; text-align:center; }
 [data-launch-note] { margin-top:14px; }
+.under.first { margin-top:10px; }
+@media (min-width:600px) { .under.first { max-width:420px; } }
+.mid { margin-top:30px; }
+@media (min-width:600px) { .mid { max-width:420px; margin-left:auto; margin-right:auto; } }
 [hidden] { display:none !important; }
 
 section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .shade { background:#100d22; }
-.spread { margin:24px 0 0; }
-.spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
-/* "Read along with the moon", set like the App Store image of the same name */
-.along { background:radial-gradient(90% 55% at 12% 0%, rgba(168,72,127,.19), transparent 70%); }
-.along .wrap { max-width:720px; }
-.along h2 { font-size:clamp(38px,10vw,60px); line-height:1.02; }
-.along .sub { margin-top:16px; max-width:520px; font-style:italic; font-size:clamp(19px,5vw,26px); line-height:1.3; color:#e8c98a; }
-.moons { display:block; width:100%; height:auto; margin-top:26px; mix-blend-mode:lighten; }
-.marks { display:grid; grid-template-columns:repeat(3,1fr); margin:8px 0 0; padding:0; list-style:none; }
-.marks li:nth-child(2) { text-align:center; }
-.marks li:nth-child(3) { text-align:right; }
-.marks b { display:block; font-weight:400; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#9a8fc0; }
-.marks i { display:block; margin-top:2px; font-size:clamp(15px,4vw,20px); color:#e8c98a; }
-.along .spread { margin:26px 0 0; }
-/* tablet and computer: everything on one centre line, like the story section */
-@media (min-width:700px) {
-  .along .wrap { max-width:860px; text-align:center; }
-  .along h2 { font-size:clamp(44px,4.2vw,56px); }
+/* one cycle, step by step */
+.along { background:radial-gradient(90% 40% at 12% 0%, rgba(168,72,127,.19), transparent 70%); }
+.along .wrap { max-width:520px; }
+.along h2 { font-size:clamp(38px,10vw,56px); line-height:1.04; }
+.along .sub { margin-top:14px; font-style:italic; font-size:20px; line-height:1.35; color:#e8c98a; }
+.steps { list-style:none; margin:26px 0 0; padding:0; }
+.steps li { position:relative; display:flex; gap:14px; padding-bottom:20px; }
+.steps li:last-child { padding-bottom:0; }
+.steps li:not(:last-child)::before { content:""; position:absolute; left:37px; top:70px; bottom:-4px; width:1px; background:rgba(198,202,226,.28); }
+.m { flex:none; position:relative; width:74px; height:74px; }
+.m::after { content:""; position:absolute; inset:-12px; background:url(/remembered/moons.webp) var(--x,0) 0 / 300% 100%; mix-blend-mode:lighten; }
+.m.wax { --x:50%; }
+.m.full { --x:100%; }
+.north .m::after { transform:scaleX(-1); }
+.steps li > div { flex:1; padding-top:14px; }
+.steps b { display:block; font-weight:400; font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#9a8fc0; }
+.along .steps p { margin:4px 0 0; font-size:20px; line-height:1.3; }
+.fan { display:flex; justify-content:center; align-items:flex-end; margin-top:14px; }
+.fan img { display:block; height:auto; border-radius:5% / 3%; box-shadow:0 14px 30px rgba(0,0,0,.55); }
+.fan .knight, .fan .queen { width:30%; max-width:74px; }
+.fan .knight { transform:rotate(-8deg); }
+.fan .queen { transform:rotate(8deg); }
+.fan .star { position:relative; z-index:1; width:33%; max-width:82px; margin:0 -6px 8px; border-radius:5% / 3%; animation:none; height:auto; background:none; box-shadow:0 14px 30px rgba(0,0,0,.55); }
+.fan.wide { display:none; }
+/* computer: the four moments side by side, the cards above them */
+@media (min-width:900px) {
+  .along .wrap { max-width:1060px; text-align:center; }
   .along h2 br { display:none; }
-  .along .sub { max-width:540px; margin:16px auto 0; font-size:22px; line-height:1.4; }
-  .along .spread { max-width:600px; margin:32px auto 0; }
-  .marks { text-align:left; }
+  .fan.wide { display:flex; margin-top:36px; }
+  .fan.wide .knight, .fan.wide .queen { max-width:118px; }
+  .fan.wide .star { max-width:132px; margin:0 -8px 12px; }
+  .fan.small { display:none; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); margin-top:36px; }
+  .steps li { display:block; padding:0 14px; }
+  .steps li:not(:last-child)::before { left:calc(50% + 40px); right:calc(-50% + 40px); top:37px; bottom:auto; width:auto; height:1px; }
+  .m { display:block; margin:0 auto; }
 }
 /* the app screen, framed as in the App Store images so it reads as a picture */
 .screen { margin:28px auto 0; width:min(100%,380px); padding:6px 6px 0; border-radius:30px; background:#1a1730; border:3px solid rgba(198,202,226,.8); box-shadow:0 0 0 1px rgba(14,11,30,.7), 0 24px 60px rgba(0,0,0,.55), 0 0 70px 8px rgba(186,82,140,.36); overflow:hidden; }
@@ -100,7 +118,6 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .story h3 { margin:8px 0 0; font-weight:400; font-size:23px; line-height:1.3; }
 .story .views p:last-child { margin:10px auto 0; max-width:340px; font-size:15.5px; line-height:1.6; color:#9aa0c2; }
 .eyebrow { margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9a8fc0; }
-.story .views .eyebrow { margin:12px 0 0; }
 .eyebrow.gold { color:#e8c98a; }
 .text .more { margin-top:14px; }
 .final { text-align:center; }
@@ -120,7 +137,7 @@ footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44
   .hero .words { grid-column:1; grid-row:2; }
   section { padding-top:72px; padding-bottom:72px; }
   .two { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:60px; align-items:center; }
-  .views { grid-template-columns:1fr 1fr; column-gap:60px; }
+  
   .two > figure { margin-top:0; margin-bottom:0; }
 }
 
@@ -163,8 +180,9 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
   </div>
   <div class="words">
     <h1 class="serif">Your tarot practice, remembered.</h1>
-    <p class="lead">Draw from your own tarot deck. Enchantra reads beside you and points out patterns you might miss.</p>
+    <p class="lead">Draw cards from your own deck. Enchantra keeps every reading and shows you which cards keep coming back.</p>
     <div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="under first">First month free, then <span data-price="monthly">A$6.49</span>/month. Renews unless you cancel.</p>
     <p class="under" data-launch-note hidden></p>
   </div>
 </header>
@@ -182,41 +200,32 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
   m.style.setProperty('--lit-at', left ? '38%' : '62%');
   var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
   m.setAttribute('aria-label', names[Math.round(age * 8) % 8]);
-  /* the story section's moon sits lower on the page: mirror it when the real one is lit on the left */
   document.addEventListener('DOMContentLoaded', function () {
-    if (left) document.querySelector('.turn').style.transform = 'scaleX(-1)';
-    if (north) document.querySelector('.moons').style.transform = 'scaleX(-1)';
+    if (north) document.documentElement.classList.add('north');
   });
 })();
 </script>
 
 <section class="along">
   <div class="wrap">
-    <h2 class="serif">Read along <br>with the moon.</h2>
-    <p class="serif sub">Draw your daily reading, then check in on your New Moon intention when she’s full.</p>
-    <figure class="spread">
-      <picture>
-        <source media="(min-width:900px)" type="image/webp" srcset="/assets/images/people/m-thoth-spread-1456.webp">
-        <source type="image/webp" srcset="/remembered/spread-800.webp">
-        <img src="/assets/images/people/m-thoth-spread-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Three cards from M's Thoth tarot deck laid on a wooden table">
-      </picture>
-    </figure>
-    <img class="moons" src="/remembered/moons.webp" width="1080" height="171" loading="lazy" decoding="async" alt="The moon from one new moon to the next">
-    <ul class="marks">
-      <li><b>New Moon</b><i class="serif">set an intention</i></li>
-      <li><b>Full Moon</b><i class="serif">check in</i></li>
-      <li><b>New Moon</b><i class="serif">comes together</i></li>
-    </ul>
+    <h2 class="serif">One moon, <br>start to finish.</h2>
+    <p class="serif sub">Your own deck, on the moon’s timing.</p>
+    <div class="fan wide"><img class="knight" src="/assets/images/people/thoth-knight.webp" width="325" height="534" loading="lazy" decoding="async" alt="Knight of Disks"><img class="star" src="/assets/images/people/thoth-star.webp" width="325" height="534" loading="lazy" decoding="async" alt="The Star"><img class="queen" src="/assets/images/people/thoth-queen.webp" width="325" height="534" loading="lazy" decoding="async" alt="Queen of Cups"></div>
+    <ol class="steps">
+      <li><span class="m new" aria-hidden="true"></span><div><b>New moon</b><p class="serif">Set an intention and draw three cards.</p><div class="fan small"><img class="knight" src="/assets/images/people/thoth-knight.webp" width="325" height="534" loading="lazy" decoding="async" alt="Knight of Disks"><img class="star" src="/assets/images/people/thoth-star.webp" width="325" height="534" loading="lazy" decoding="async" alt="The Star"><img class="queen" src="/assets/images/people/thoth-queen.webp" width="325" height="534" loading="lazy" decoding="async" alt="Queen of Cups"></div></div></li>
+      <li><span class="m wax" aria-hidden="true"></span><div><b>Each day</b><p class="serif">Draw one card. Write what you see.</p></div></li>
+      <li><span class="m full" aria-hidden="true"></span><div><b>Full moon</b><p class="serif">Check in with three more cards.</p></div></li>
+      <li><span class="m new" aria-hidden="true"></span><div><b>Next new moon</b><p class="serif">Your whole cycle, gathered in your own words.</p></div></li>
+    </ol>
   </div>
 </section>
 
 <section class="shade">
   <div class="wrap two">
     <div class="text">
-      <h2 class="serif">Understand the card you drew.</h2>
-      <p>A reading that knows your intention and remembers yesterday’s card.</p>
-      <p class="more">Enchantra uses AI to help you read your cards. Choose how: New to Tarot, Tarot Curious or Tarot Reader.</p>
-      <p class="more">You don’t need to know tarot. If you do, use Enchantra to keep your readings and find patterns.</p>
+      <h2 class="serif">Stuck on a card?</h2>
+      <p>Enchantra uses AI to read it with your intention, previous readings and your journal entries in mind. You decide what resonates.</p>
+      <p class="more">New to tarot? Start here. Read for years? Keep your record.</p>
     </div>
     <figure class="screen">
       <picture>
@@ -225,6 +234,7 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
       </picture>
     </figure>
   </div>
+  <div class="wrap mid"><div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 </section>
 
 <section class="story">
@@ -233,20 +243,6 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
     <h2 class="serif">Every reading becomes part of your story.</h2>
     <p class="intro">A single reading offers insight. Months of readings reveal something more.</p>
     <div class="views">
-      <div>
-        <div class="turn" aria-hidden="true" style="position: relative; display: flex; align-items: center; justify-content: center; height: 220px;">
-            <div style="position: absolute; top: 8%; left: 14%; width: 3px; height: 3px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 5s ease-in-out infinite;"></div>
-            <div style="position: absolute; top: 18%; left: 84%; width: 2px; height: 2px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 6.5s ease-in-out infinite 1s;"></div>
-            <div style="position: absolute; top: 78%; left: 12%; width: 2px; height: 2px; border-radius: 50%; background: #d6d9ee; box-shadow: 0 0 5px rgba(198,202,226,0.7); animation: twinkle 7s ease-in-out infinite 2s;"></div>
-            <div style="position: absolute; top: 12%; left: 72%; width: 3px; height: 3px; border-radius: 50%; background: #e8c98a; box-shadow: 0 0 6px rgba(232,201,138,0.7); animation: twinkle 4.5s ease-in-out infinite 0.3s;"></div>
-            <div style="position: absolute; top: 82%; left: 80%; animation: twinkle 5.2s ease-in-out infinite 0.7s;"><svg viewBox="0 0 24 24" width="11" height="11"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z" fill="#e8c98a" opacity="0.85"></path><circle cx="19" cy="5" r="1.6" fill="#e8c98a" opacity="0.85"></circle></svg></div>
-            <div style="position: absolute; width: 230px; height: 230px; border-radius: 50%; background: radial-gradient(closest-side, rgba(232,201,138,0.13), rgba(198,202,226,0.06) 55%, transparent 72%); animation: glowpulse 4800ms ease-in-out infinite;"></div>
-            <div style="width: 156px; height: 156px; border-radius: 50%; background: radial-gradient(circle at 63% 41%, #342d5c 0%, #251f40 52%, #191529 100%); border: 1px solid #241f40; box-shadow: inset -26px 0 44px -8px rgba(198,202,226,0.5), inset -13px 0 27px -9px rgba(232,201,138,0.22), 0 0 60px rgba(232,201,138,0.16); animation: breath 4800ms ease-in-out infinite;"></div>
-          </div>
-        <p class="eyebrow gold">The rhythm</p>
-        <h3 class="serif">One turn of the moon</h3>
-        <p>Set an intention at the new moon, return to your cards whenever you need to, and Enchantra keeps the whole cycle together.</p>
-      </div>
       <div>
         <div aria-hidden="true" style="display: flex; align-items: center; justify-content: center; height: 220px;">
             <svg viewBox="0 0 460 290" width="100%" style="max-width: 340px; overflow: visible;">
@@ -262,9 +258,8 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
               </g>
             </svg>
           </div>
-        <p class="eyebrow">The long view</p>
         <h3 class="serif">Many cycles, woven together</h3>
-        <p>You'll notice which cards keep returning and the themes that quietly weave through your life, connections that only become visible with time.</p>
+        <p>You'll notice which cards keep returning and the themes that weave through your life, connections that only become visible with time.</p>
       </div>
     </div>
   </div>
