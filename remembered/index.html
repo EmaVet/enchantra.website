@@ -68,8 +68,9 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .shade { background:#100d22; }
 .spread { margin:24px 0 0; }
 .spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
-.screen { margin:24px auto 0; width:min(100%,300px); }
-.screen img { display:block; width:100%; height:auto; border-radius:28px; border:1px solid #2c284c; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+.screen { position:relative; margin:28px auto 0; width:min(100%,290px); padding:6px; border-radius:46px; background:#0b0916; border:2px solid rgba(198,202,226,.8); box-shadow:0 0 0 1px rgba(14,11,30,.7), 0 24px 60px rgba(0,0,0,.55), 0 0 48px 4px rgba(186,82,140,.36); }
+.screen img { display:block; width:100%; height:auto; border-radius:38px; }
+.screen::after { content:""; position:absolute; top:15px; left:50%; width:29%; height:22px; margin-left:-14.5%; border-radius:999px; background:#000; }
 .story { text-align:center; }
 .story h2 { max-width:640px; margin:0 auto; text-wrap:balance; }
 .story .intro { margin:14px auto 0; max-width:560px; color:#c6cae2; }
@@ -187,7 +188,7 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
     <figure class="screen">
       <picture>
         <source type="image/webp" srcset="/remembered/app-card.webp">
-        <img src="/remembered/app-card.jpg" width="640" height="945" loading="lazy" decoding="async" alt="A reading of The Moon in Enchantra">
+        <img src="/remembered/app-card.jpg" width="640" height="1332" loading="lazy" decoding="async" alt="A reading of The Moon in Enchantra">
       </picture>
     </figure>
   </div>
