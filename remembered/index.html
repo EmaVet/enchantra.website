@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your tarot practice, remembered. | Enchantra</title>
+<meta name="description" content="Enchantra is a tarot reflection and journaling app for iPhone and Android.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Enchantra">
+<meta property="og:title" content="Your tarot practice, remembered.">
+<meta property="og:description" content="Enchantra is a tarot reflection and journaling app for iPhone and Android.">
+<meta property="og:url" content="https://enchantratarot.com/remembered">
+<meta property="og:image" content="https://enchantratarot.com/assets/enchantra-tarot-share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Enchantra, a tarot reflection and journaling app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e0b1e">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/noto-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family:'Noto Serif'; font-weight:400 500; font-display:swap; src:url("/assets/fonts/noto-serif-latin.woff2") format("woff2"); }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; background:#0e0b1e; overflow-x:clip; }
+body { color:#c6cae2; font-family:-apple-system,'SF Pro Text','Helvetica Neue',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+.serif { font-family:'Iowan Old Style','Noto Serif',Palatino,Georgia,serif; font-weight:400; color:#f3efe9; text-wrap:balance; }
+.wrap { max-width:1180px; margin:0 auto; padding-left:clamp(18px,5vw,40px); padding-right:clamp(18px,5vw,40px); }
+h1 { margin:0; font-size:clamp(30px,4.4vw + 15px,54px); line-height:1.1; }
+h2 { margin:0; font-size:clamp(28px,2.2vw + 14px,44px); line-height:1.16; }
+p { margin:0; text-wrap:pretty; font-size:clamp(16px,.5vw + 15px,18px); line-height:1.55; }
+.lead { margin-top:10px; max-width:500px; }
+section p { margin-top:14px; line-height:1.62; }
+
+/* logo: the 24 Nov mark and lockup (brand M1) */
+.logo { display:flex; align-items:center; gap:4px; padding-top:calc(10px + env(safe-area-inset-top)); }
+.logo svg { width:26px; height:26px; flex:none; overflow:visible; }
+.logo span { font-size:26px; line-height:1; letter-spacing:-.5px; }
+
+/* hero. --s is the moon stage: it shrinks on short screens so the button stays in view */
+.hero { --s:clamp(150px, calc(100vh - 352px), 340px); --s:clamp(150px, calc(100svh - 352px), 340px); position:relative; padding-bottom:28px; }
+.stage { position:relative; width:var(--s); height:var(--s); margin:2px auto 14px; }
+.halo { position:absolute; inset:-5%; border-radius:50%; background:radial-gradient(closest-side, rgba(198,202,226,.10), rgba(198,202,226,.04) 55%, transparent 72%); animation:glowpulse 4800ms ease-in-out infinite; }
+.orbit { position:absolute; inset:8%; border-radius:50%; border:1px dashed rgba(232,201,138,.16); }
+.moonpos { position:absolute; left:21%; top:19%; width:58%; height:58%; }
+/* one moon, lit from one side by a soft silver rim. The script sets the real phase and side */
+.moon { width:100%; height:100%; border-radius:50%; background:radial-gradient(circle closest-side at var(--lit-at,38%) 42%, #2e2850 0%, #221d38 55%, #1a1730 100%); border:1px solid #241f40; box-shadow:inset calc(var(--s) * var(--rim,.11)) 0 calc(var(--s) * .16) calc(var(--s) * -.03) rgba(198,202,226,.6), 0 0 80px rgba(198,202,226,.10); animation:breath 4800ms ease-in-out infinite; }
+.card { position:absolute; bottom:5%; aspect-ratio:325/534; border-radius:5% / 3%; overflow:hidden; }
+.card img { display:block; width:100%; height:100%; }
+.back { width:25%; left:37.5%; box-shadow:0 16px 34px rgba(0,0,0,.5); transform-origin:50% 120%; animation:floatCardR 4800ms ease-in-out infinite; transform:rotate(var(--r)); }
+.back img { filter:brightness(.78) saturate(.88); }
+.back.knight { --r:-22deg; left:28%; }
+.back.queen { --r:22deg; left:47%; animation-delay:1s; }
+.front { width:30%; left:35%; z-index:3; bottom:7%; box-shadow:0 24px 50px rgba(0,0,0,.55), 0 0 34px rgba(232,201,138,.26); animation:floatCard 4800ms ease-in-out .5s infinite; }
+.front img { filter:brightness(.94); }
+.star { position:absolute; width:3px; height:3px; border-radius:50%; background:#d6d9ee; box-shadow:0 0 5px rgba(198,202,226,.7); animation:twinkle 6s ease-in-out infinite; pointer-events:none; }
+
+.btn-gold { display:flex; align-items:center; justify-content:center; gap:8px; height:52px; margin-top:16px; padding:0 30px; border-radius:999px; background:#e8c98a; color:#241c33; font-size:16px; font-weight:600; letter-spacing:.2px; text-decoration:none; box-shadow:0 6px 20px rgba(232,201,138,.25); }
+.btn-gold:focus-visible, a:focus-visible { outline:2px solid #c6cae2; outline-offset:3px; }
+.btn-outline { flex:1 1 100%; }
+.under { font-size:14px; color:#9aa0c2; text-align:center; }
+[data-launch-note] { margin-top:14px; }
+[hidden] { display:none !important; }
+
+section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
+.shade { background:#100d22; }
+.spread { margin:24px 0 0; }
+.spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
+.screen { margin:24px auto 0; width:min(100%,300px); }
+.screen img { display:block; width:100%; height:auto; border-radius:34px; border:1px solid #2c284c; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+.placeholder { aspect-ratio:9/19.5; border-radius:34px; border:1px dashed #9a8fc0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:#9a8fc0; font-size:15px; }
+.final { text-align:center; }
+.final .btn-gold { margin-top:0; }
+.final .under { margin-top:14px; }
+footer { text-align:center; padding:0 18px calc(32px + env(safe-area-inset-bottom)); }
+footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44px; font-size:14px; color:#cbbff0; text-decoration:none; }
+
+@media (min-width:600px) {
+  .hero .cta, .final .cta { max-width:420px; }
+  .final .cta { margin:0 auto; }
+}
+@media (min-width:900px) {
+  .hero { --s:clamp(340px, 40vw, 480px); display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); column-gap:56px; align-items:center; padding-bottom:64px; }
+  .hero .logo { grid-column:1 / -1; }
+  .hero .stage { grid-column:2; grid-row:2; margin:40px auto; }
+  .hero .words { grid-column:1; grid-row:2; }
+  section { padding-top:72px; padding-bottom:72px; }
+  .two { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:60px; align-items:center; }
+  .two.flip > .text { order:2; }
+  .two > figure { margin-top:0; margin-bottom:0; }
+}
+
+/* the same soft glow as every page of the site */
+body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:92vh; pointer-events:none; z-index:55; mix-blend-mode:screen;
+  background:radial-gradient(ellipse at bottom left, rgba(168,72,127,.60) 0%, rgba(168,72,127,.22) 29%, rgba(154,143,192,.15) 52%, transparent 70%); }
+@keyframes breath { 0%,100% { transform:scale(1); } 50% { transform:scale(1.022); } }
+@keyframes glowpulse { 0%,100% { opacity:.5; } 50% { opacity:.9; } }
+@keyframes twinkle { 0%,100% { opacity:.45; } 50% { opacity:1; } }
+@keyframes floatCard { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+@keyframes floatCardR { 0%,100% { transform:rotate(var(--r)) translateY(0); } 50% { transform:rotate(var(--r)) translateY(-9px); } }
+@media (prefers-reduced-motion:reduce) { * { animation:none !important; } }
+</style>
+<script>
+/* Which ad sent them: ?v=long or ?v=short picks the App Store campaign tag.
+   Anything else, or no v, is "remembered". Meta's own fbclid and utm parts are ignored. */
+(function () {
+  var v = /[?&]v=([^&#]*)/.exec(location.search);
+  v = v ? v[1] : '';
+  window.ENCHANTRA_CAMPAIGN = { ct: v === 'long' || v === 'short' ? 'remembered-' + v : 'remembered', shortLink: 'remembered' };
+})();
+</script>
+<script src="/assets/js/meta-pixel.js" defer></script>
+<script src="/assets/js/prices.js" defer></script>
+</head>
+<body>
+<main>
+<header class="wrap hero">
+  <div class="logo">
+    <svg viewBox="0 0 120 120" aria-hidden="true" fill="#e8c98a"><path d="M28 14.04 A56 56 0 1 1 28 105.96 A53.2 53.2 0 1 0 28 14.04 Z"/><path transform="translate(43.8 48.8) scale(1.35)" d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="76.5" cy="48.5" r="6"/></svg>
+    <span class="serif">Enchantra</span>
+  </div>
+  <i class="star" style="top:12%;left:8%;animation-delay:0s"></i><i class="star" style="top:20%;left:90%;animation-delay:1.2s"></i><i class="star" style="top:48%;left:4%;animation-delay:2.1s"></i><i class="star" style="top:44%;left:94%;animation-delay:0.6s"></i><i class="star" style="top:70%;left:11%;animation-delay:1.7s"></i><i class="star" style="top:6%;left:72%;animation-delay:2.6s"></i>
+  <div class="stage">
+    <div class="halo"></div><div class="orbit"></div>
+    <div class="moonpos"><div class="moon" role="img" aria-label="The moon tonight"></div></div>
+    <div class="card back knight"><picture><source type="image/webp" srcset="/assets/images/people/thoth-knight.webp"><img src="/assets/images/people/thoth-knight.jpg" width="325" height="534" alt="Knight of Disks from M's Thoth tarot deck"></picture></div>
+    <div class="card back queen"><picture><source type="image/webp" srcset="/assets/images/people/thoth-queen.webp"><img src="/assets/images/people/thoth-queen.jpg" width="325" height="534" alt="Queen of Cups from M's Thoth tarot deck"></picture></div>
+    <div class="card front"><picture><source type="image/webp" srcset="/assets/images/people/thoth-star.webp"><img src="/assets/images/people/thoth-star.jpg" width="325" height="534" alt="The Star from M's Thoth tarot deck"></picture></div>
+  </div>
+  <div class="words">
+    <h1 class="serif">Your tarot practice, remembered.</h1>
+    <p class="lead">Draw from your own tarot deck. Enchantra reads beside you and points out patterns you might miss.</p>
+    <div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="under" data-launch-note hidden></p>
+  </div>
+</header>
+<script>
+/* The real moon for today, drawn for the visitor's sky: in Australia and New Zealand
+   waxing is lit on the left and waning on the right. */
+(function () {
+  var age = (((Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % 29.530588853) / 29.530588853;
+  var lit = (1 - Math.cos(2 * Math.PI * age)) / 2, waxing = age < 0.5;
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var north = /^(Europe|America|US|Canada)\//.test(tz);
+  var left = north ? !waxing : waxing;
+  var m = document.querySelector('.moon');
+  m.style.setProperty('--rim', ((left ? 1 : -1) * (0.015 + 0.15 * lit)).toFixed(3));
+  m.style.setProperty('--lit-at', left ? '38%' : '62%');
+  var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
+  m.setAttribute('aria-label', names[Math.round(age * 8) % 8]);
+})();
+</script>
+
+<section>
+  <div class="wrap two">
+    <div class="text">
+      <h2 class="serif">Follow her through a lunar cycle</h2>
+      <p>At the new moon, set an intention and draw three tarot cards for the cycle ahead. At the full moon, check in with three more.</p>
+    </div>
+    <figure class="spread">
+      <picture>
+        <source media="(min-width:900px)" type="image/webp" srcset="/assets/images/people/m-thoth-spread-1456.webp">
+        <source type="image/webp" srcset="/remembered/spread-800.webp">
+        <img src="/assets/images/people/m-thoth-spread-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt="Three cards from M's Thoth tarot deck laid on a wooden table">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section class="shade">
+  <div class="wrap two flip">
+    <div class="text">
+      <h2 class="serif">Last time you drew that card</h2>
+      <p>When a tarot card comes back, your earlier reading is there to look at. Enchantra uses AI to help you explore it, and you decide what fits.</p>
+    </div>
+    <figure class="screen">
+      <!-- PLACEHOLDER: M's app screenshot goes here. Do not publish with this in place. -->
+      <div class="placeholder" data-placeholder>Your app screenshot goes here</div>
+    </figure>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="under">First month free, then <span data-price="monthly">A$6.49</span>/month. Renews unless you cancel.</p>
+    <p class="under" data-launch-note hidden></p>
+  </div>
+</section>
+</main>
+<footer><a href="/privacy/">Privacy</a></footer>
+<script>
+/* The site's existing Android fallback (a second "Join the Android waitlist" button),
+   asked for on Android phones only, so iPhones keep the one button. */
+if (/Android/i.test(navigator.userAgent)) [].forEach.call(document.querySelectorAll('[data-store-cta]'), function (a) { a.setAttribute('data-android-pair', ''); });
+</script>
+</body>
+</html>

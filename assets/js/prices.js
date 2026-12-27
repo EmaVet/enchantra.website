@@ -127,6 +127,9 @@ var ENCHANTRA_RELEASE = {
     // Apple's link has no country, and in a desktop browser that opens the US store,
     // where Enchantra is not listed ("page can't be found"). Name the visitor's store.
     var cc = country();
+    // An ad landing page can name its own campaign tag and pixel label (/remembered).
+    var campaign = window.ENCHANTRA_CAMPAIGN || {};
+    if (campaign.ct) url = url.replace('ct=website', 'ct=' + campaign.ct);
     url = url.replace('://apps.apple.com/app/', '://apps.apple.com/' + (cc === 'NZ' ? 'nz' : 'au') + '/app/');
     // Every gold waitlist button becomes the App Store button.
     each('a.btn-gold[href*="substack.com/subscribe"], a[data-store-cta]', function (a) {
@@ -169,7 +172,7 @@ var ENCHANTRA_RELEASE = {
     document.addEventListener('click', function (e) {
       try {
         var a = e.target && e.target.closest ? e.target.closest('a[href^="https://apps.apple.com/"]') : null;
-        if (a && typeof window.fbq === 'function') window.fbq('trackCustom', 'app_store_click', { short_link: 'site-button' });
+        if (a && typeof window.fbq === 'function') window.fbq('trackCustom', 'app_store_click', { short_link: campaign.shortLink || 'site-button' });
       } catch (err) {}
     });
     // Structured data: Australia and New Zealand offers become in stock.
