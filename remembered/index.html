@@ -101,8 +101,8 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .fan .queen { transform:rotate(8deg); }
 .fan .star { position:relative; z-index:1; width:33%; max-width:82px; margin:0 -6px 8px; border-radius:5% / 3%; animation:none; height:auto; background:none; box-shadow:0 14px 30px rgba(0,0,0,.55); }
 .fan.wide { display:none; }
-/* computer: the four moments side by side, the cards above them */
-@media (min-width:900px) {
+/* tablet and computer: the four moments side by side, the cards above them */
+@media (min-width:700px) {
   .along .wrap { max-width:1060px; text-align:center; }
   .along h2 br { display:none; }
   .fan.wide { display:flex; margin-top:36px; }
@@ -141,6 +141,28 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
   .story h3 { margin-top:30px; }
   .story .views p:last-child { margin:10px 0 0; max-width:440px; font-size:17px; }
   .story .intro { max-width:440px; }
+}
+/* tablet: one column, with the words and pictures grown to fill it */
+@media (min-width:700px) and (max-width:899px) {
+  section p, .hero .lead { font-size:20px; }
+  .hero { --s:clamp(300px, calc(100svh - 500px), 440px); text-align:center; }
+  .hero .logo { text-align:left; }
+  .hero .lead, .hero .cta, .hero .under.first { margin-left:auto; margin-right:auto; }
+  .along .steps li { padding:0 4px; }
+  .along .steps p { font-size:18px; }
+  .shade .text { text-align:center; }
+  .shade .text p { max-width:600px; margin-left:auto; margin-right:auto; }
+  .lead { max-width:640px; }
+  .hero .cta, .final .cta, .mid { max-width:520px; }
+  .hero .under.first { max-width:520px; }
+  .shade h2, .story h2 { font-size:44px; }
+  .screen { width:min(100%,520px); }
+  .story h2 { max-width:640px; }
+  .story .intro { max-width:640px; }
+  .story .views > div > div { height:380px !important; }
+  .story .views svg { max-width:600px !important; }
+  .story h3 { font-size:30px; }
+  .story .views p:last-child { max-width:600px; font-size:19px; }
 }
 footer { text-align:center; padding:0 18px calc(32px + env(safe-area-inset-bottom)); }
 footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44px; font-size:14px; color:#cbbff0; text-decoration:none; }
