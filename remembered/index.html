@@ -59,7 +59,8 @@ section p { margin-top:14px; line-height:1.62; }
 
 .btn-gold { display:flex; align-items:center; justify-content:center; gap:8px; height:52px; margin-top:16px; padding:0 30px; border-radius:999px; background:#e8c98a; color:#241c33; font-size:16px; font-weight:600; letter-spacing:.2px; text-decoration:none; box-shadow:0 6px 20px rgba(232,201,138,.25); }
 .btn-gold:focus-visible, a:focus-visible { outline:2px solid #c6cae2; outline-offset:3px; }
-.btn-outline { flex:1 1 100%; }
+.btn-outline, .hero .cta .btn-gold { flex:1 1 100%; }
+.hero .cta .btn-gold + .btn-outline { margin-top:0; }
 .under { font-size:14px; color:#9aa0c2; text-align:center; }
 [data-launch-note] { margin-top:14px; }
 .under.first { margin-top:10px; }
@@ -220,8 +221,8 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
   <div class="words">
     <h1 class="serif">Your tarot practice, remembered.</h1>
     <p class="lead">Draw cards from your own deck. Enchantra keeps every reading and shows you which cards keep coming back.</p>
-    <div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    <p class="under first">First month free, then <span data-price="monthly">A$6.49</span>/month. Renews unless you cancel.</p>
+    <div class="cta"><a data-store-cta data-android-pair class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+    <p class="under first">First month free, then <span data-price="monthly">A$6.49</span>/month.<br>Renews unless you cancel.</p>
     <p class="under" data-launch-note hidden></p>
   </div>
 </header>
@@ -307,16 +308,11 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
 <section class="final">
   <div class="wrap">
     <div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-    <p class="under">First month free, then <span data-price="monthly">A$6.49</span>/month. Renews unless you cancel.</p>
+    <p class="under">First month free, then <span data-price="monthly">A$6.49</span>/month.<br>Renews unless you cancel.</p>
     <p class="under" data-launch-note hidden></p>
   </div>
 </section>
 </main>
 <footer><a href="/privacy/">Privacy</a></footer>
-<script>
-/* The site's existing Android fallback (a second "Join the Android waitlist" button),
-   asked for on Android phones only, so iPhones keep the one button. */
-if (/Android/i.test(navigator.userAgent)) [].forEach.call(document.querySelectorAll('[data-store-cta]'), function (a) { a.setAttribute('data-android-pair', ''); });
-</script>
 </body>
 </html>
