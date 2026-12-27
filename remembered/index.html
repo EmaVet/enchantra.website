@@ -68,6 +68,17 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .shade { background:#100d22; }
 .spread { margin:24px 0 0; }
 .spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
+.screen { margin:24px auto 0; width:min(100%,300px); }
+.screen img { display:block; width:100%; height:auto; border-radius:28px; border:1px solid #2c284c; box-shadow:0 24px 60px rgba(0,0,0,.5); }
+.story { text-align:center; }
+.story h2 { max-width:640px; margin:0 auto; text-wrap:balance; }
+.story .intro { margin:14px auto 0; max-width:560px; color:#c6cae2; }
+.views { display:grid; gap:32px; margin-top:32px; }
+.story h3 { margin:8px 0 0; font-weight:400; font-size:23px; line-height:1.3; }
+.story .views p:last-child { margin:10px auto 0; max-width:340px; font-size:15.5px; line-height:1.6; color:#9aa0c2; }
+.eyebrow { margin:0 0 12px; font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:#9a8fc0; }
+.story .views .eyebrow { margin:0; }
+.eyebrow.gold { color:#e8c98a; }
 .final { text-align:center; }
 .final .btn-gold { margin-top:0; }
 .final .under { margin-top:14px; }
@@ -85,7 +96,8 @@ footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44
   .hero .words { grid-column:1; grid-row:2; }
   section { padding-top:72px; padding-bottom:72px; }
   .two { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:60px; align-items:center; }
-  .solo { max-width:560px; }
+  .two.flip > .text { order:2; }
+  .views { grid-template-columns:1fr 1fr; column-gap:60px; }
   .two > figure { margin-top:0; margin-bottom:0; }
 }
 
@@ -153,7 +165,7 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
 <section>
   <div class="wrap two">
     <div class="text">
-      <h2 class="serif">Follow her through a lunar cycle</h2>
+      <h2 class="serif">Follow the moon through one cycle</h2>
       <p>At the new moon, set an intention and draw three tarot cards for the cycle ahead. At the full moon, check in with three more.</p>
     </div>
     <figure class="spread">
@@ -167,10 +179,36 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
 </section>
 
 <section class="shade">
+  <div class="wrap two flip">
+    <div class="text">
+      <h2 class="serif">Understand the card you drew.</h2>
+      <p>A reading that knows your intention and remembers yesterday’s card.</p>
+    </div>
+    <figure class="screen">
+      <picture>
+        <source type="image/webp" srcset="/remembered/app-card.webp">
+        <img src="/remembered/app-card.jpg" width="640" height="945" loading="lazy" decoding="async" alt="A reading of The Moon in Enchantra">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+<section class="story">
   <div class="wrap">
-    <div class="text solo">
-      <h2 class="serif">Last time you drew that card</h2>
-      <p>When a tarot card comes back, your earlier reading is there to look at. Enchantra uses AI to help you explore it, and you decide what fits.</p>
+    <p class="eyebrow">From one cycle to many</p>
+    <h2 class="serif">Every reading becomes part of your story.</h2>
+    <p class="intro">A single reading offers insight. Months of readings reveal something more.</p>
+    <div class="views">
+      <div>
+        <p class="eyebrow gold">The rhythm</p>
+        <h3 class="serif">One turn of the moon</h3>
+        <p>Set an intention at the new moon, return to your cards whenever you need to, and Enchantra keeps the whole cycle together.</p>
+      </div>
+      <div>
+        <p class="eyebrow">The long view</p>
+        <h3 class="serif">Many cycles, woven together</h3>
+        <p>You'll notice which cards keep returning and the themes that quietly weave through your life, connections that only become visible with time.</p>
+      </div>
     </div>
   </div>
 </section>
