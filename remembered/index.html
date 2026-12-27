@@ -66,6 +66,13 @@ section p { margin-top:14px; line-height:1.62; }
 @media (min-width:600px) { .under.first { max-width:420px; } }
 .mid { margin-top:30px; }
 @media (min-width:600px) { .mid { max-width:420px; margin-left:auto; margin-right:auto; } }
+@media (min-width:900px) {
+  .shade .two { grid-template-rows:1fr auto auto 1fr; }
+  .shade .text { grid-column:1; grid-row:2; }
+  .shade .mid { grid-column:1; grid-row:3; width:100%; margin:28px 0 0; }
+  .shade .screen { grid-column:2; grid-row:1 / 5; }
+  .hero > .star:nth-of-type(3) { display:none; }
+}
 [hidden] { display:none !important; }
 
 section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
@@ -123,6 +130,18 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .final { text-align:center; }
 .final .btn-gold { margin-top:0; }
 .final .under { margin-top:14px; }
+/* computer: the constellation large on one side, the words beside it */
+@media (min-width:900px) {
+  .story .wrap { display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); column-gap:60px; align-items:center; align-content:center; text-align:left; }
+  .story .views, .story .views > div { display:contents; }
+  .story .wrap > .eyebrow, .story h2, .story .intro, .story h3, .story .views p { grid-column:2; margin-left:0; margin-right:0; }
+  .story .views > div > div { grid-column:1; grid-row:1 / 6; height:auto !important; }
+  .story .views svg { max-width:520px !important; }
+  .story .views path { stroke:rgba(232,201,138,.3); }
+  .story h3 { margin-top:30px; }
+  .story .views p:last-child { margin:10px 0 0; max-width:440px; font-size:17px; }
+  .story .intro { max-width:440px; }
+}
 footer { text-align:center; padding:0 18px calc(32px + env(safe-area-inset-bottom)); }
 footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44px; font-size:14px; color:#cbbff0; text-decoration:none; }
 
@@ -233,8 +252,8 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
         <img src="/remembered/app-card.jpg" width="640" height="615" loading="lazy" decoding="async" alt="A reading of The Moon in Enchantra">
       </picture>
     </figure>
+    <div class="mid"><div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
   </div>
-  <div class="wrap mid"><div class="cta"><a data-store-cta class="btn-gold" href="https://cardswekeep.substack.com/subscribe"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="#241c33"><path d="M12 2 C12.9 8.2 15.8 11.1 22 12 C15.8 12.9 12.9 15.8 12 22 C11.1 15.8 8.2 12.9 2 12 C8.2 11.1 11.1 8.2 12 2 Z"/><circle cx="19" cy="5" r="1.6"/></svg> Join the waitlist <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12 H19 M13 6 L20 12 L13 18" fill="none" stroke="#241c33" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 </section>
 
 <section class="story">
