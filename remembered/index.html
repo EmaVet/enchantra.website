@@ -68,9 +68,6 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .shade { background:#100d22; }
 .spread { margin:24px 0 0; }
 .spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
-.screen { margin:24px auto 0; width:min(100%,300px); }
-.screen img { display:block; width:100%; height:auto; border-radius:34px; border:1px solid #2c284c; box-shadow:0 24px 60px rgba(0,0,0,.5); }
-.placeholder { aspect-ratio:9/19.5; border-radius:34px; border:1px dashed #9a8fc0; display:flex; align-items:center; justify-content:center; text-align:center; padding:24px; color:#9a8fc0; font-size:15px; }
 .final { text-align:center; }
 .final .btn-gold { margin-top:0; }
 .final .under { margin-top:14px; }
@@ -88,7 +85,7 @@ footer a { display:inline-block; min-height:44px; min-width:44px; line-height:44
   .hero .words { grid-column:1; grid-row:2; }
   section { padding-top:72px; padding-bottom:72px; }
   .two { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); column-gap:60px; align-items:center; }
-  .two.flip > .text { order:2; }
+  .solo { max-width:560px; }
   .two > figure { margin-top:0; margin-bottom:0; }
 }
 
@@ -170,15 +167,11 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
 </section>
 
 <section class="shade">
-  <div class="wrap two flip">
-    <div class="text">
+  <div class="wrap">
+    <div class="text solo">
       <h2 class="serif">Last time you drew that card</h2>
       <p>When a tarot card comes back, your earlier reading is there to look at. Enchantra uses AI to help you explore it, and you decide what fits.</p>
     </div>
-    <figure class="screen">
-      <!-- PLACEHOLDER: M's app screenshot goes here. Do not publish with this in place. -->
-      <div class="placeholder" data-placeholder>Your app screenshot goes here</div>
-    </figure>
   </div>
 </section>
 
