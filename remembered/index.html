@@ -68,6 +68,18 @@ section { border-top:1px solid #1c1834; padding-top:44px; padding-bottom:44px; }
 .shade { background:#100d22; }
 .spread { margin:24px 0 0; }
 .spread img { display:block; width:100%; height:auto; border-radius:16px; filter:brightness(.7) saturate(.85); box-shadow:0 12px 34px rgba(0,0,0,.45); }
+/* "Read along with the moon", set like the App Store image of the same name */
+.along { background:radial-gradient(90% 55% at 12% 0%, rgba(168,72,127,.19), transparent 70%); }
+.along .wrap { max-width:720px; }
+.along h2 { font-size:clamp(38px,10vw,60px); line-height:1.02; }
+.along .sub { margin-top:16px; max-width:520px; font-style:italic; font-size:clamp(19px,5vw,26px); line-height:1.3; color:#e8c98a; }
+.moons { display:block; width:100%; height:auto; margin-top:26px; mix-blend-mode:lighten; }
+.marks { display:grid; grid-template-columns:repeat(3,1fr); margin:8px 0 0; padding:0; list-style:none; }
+.marks li:nth-child(2) { text-align:center; }
+.marks li:nth-child(3) { text-align:right; }
+.marks b { display:block; font-weight:400; font-size:12px; letter-spacing:1px; text-transform:uppercase; color:#9a8fc0; }
+.marks i { display:block; margin-top:2px; font-size:clamp(15px,4vw,20px); color:#e8c98a; }
+.along .spread { margin-top:30px; }
 .screen { margin:24px auto 0; width:min(100%,354px); }
 .screen img { display:block; width:100%; height:auto; border-radius:22px 22px 0 0; -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent); mask-image:linear-gradient(to bottom,#000 72%,transparent); }
 .story { text-align:center; }
@@ -162,16 +174,23 @@ body::after { content:""; position:fixed; left:0; bottom:0; width:102vw; height:
   var names = ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'];
   m.setAttribute('aria-label', names[Math.round(age * 8) % 8]);
   /* the story section's moon sits lower on the page: mirror it when the real one is lit on the left */
-  if (left) document.addEventListener('DOMContentLoaded', function () { document.querySelector('.turn').style.transform = 'scaleX(-1)'; });
+  document.addEventListener('DOMContentLoaded', function () {
+    if (left) document.querySelector('.turn').style.transform = 'scaleX(-1)';
+    if (north) document.querySelector('.moons').style.transform = 'scaleX(-1)';
+  });
 })();
 </script>
 
-<section>
-  <div class="wrap two">
-    <div class="text">
-      <h2 class="serif">Follow the moon through one cycle</h2>
-      <p>At the new moon, set an intention and draw three tarot cards for the cycle ahead. At the full moon, check in with three more.</p>
-    </div>
+<section class="along">
+  <div class="wrap">
+    <h2 class="serif">Read along<br>with the moon.</h2>
+    <p class="serif sub">Draw your daily reading, then check in on your New Moon intention when she’s full.</p>
+    <img class="moons" src="/remembered/moons.webp" width="1080" height="171" loading="lazy" decoding="async" alt="The moon from one new moon to the next">
+    <ul class="marks">
+      <li><b>New Moon</b><i class="serif">set an intention</i></li>
+      <li><b>Full Moon</b><i class="serif">check in</i></li>
+      <li><b>New Moon</b><i class="serif">comes together</i></li>
+    </ul>
     <figure class="spread">
       <picture>
         <source media="(min-width:900px)" type="image/webp" srcset="/assets/images/people/m-thoth-spread-1456.webp">
